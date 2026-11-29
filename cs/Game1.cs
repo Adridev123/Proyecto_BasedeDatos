@@ -25,12 +25,25 @@ namespace MiPrimerJuego
         private Texture2D pixel;
         private SpriteFont fuente;
         private int vidas = 3;
-        private int puntaje = 0;
         private Texture2D fondo;
         private Rectangle meta;
         private bool perdidabool = false;
         private bool victoria = false;
         private Obstaculo[] obstaculos;
+
+        // ---- Conexion con la pantalla de inicio, el puntaje y el ranking ----
+        public const int PUNTAJE_INICIAL = 1000;     // se empieza con esto
+        public const float PERDIDA_POR_SEGUNDO = 2f; // el puntaje baja con el tiempo
+        public const int PENALIZACION_PEZ = 150;     // por cada pez que se toca
+        public const int BONUS_POR_VIDA = 500;       // por cada vida que queda al ganar
+
+        private PantallaInicio pantallaInicio;
+        private bool enMenu = true;
+        private string nombre = "";
+        private int puntaje = PUNTAJE_INICIAL;
+        private float puntajeReal = PUNTAJE_INICIAL;
+        private bool puntajeGuardado = false;
+        private Ranking ranking = new Ranking();
 
 
 
@@ -80,6 +93,10 @@ namespace MiPrimerJuego
             fuente = Content.Load<SpriteFont>("Arial");
             pixel = new Texture2D(GraphicsDevice, 1, 1);
             pixel.SetData(new[] { Color.White });
+
+            // Cargar el ranking guardado y crear la pantalla de inicio
+            ranking.Cargar();
+            pantallaInicio = new PantallaInicio(Window, fuente, pixel, ranking);
 
 
             paredes.Add(new Pared(0, 150, 300, 40));
@@ -139,25 +156,49 @@ namespace MiPrimerJuego
 
 
 
-            obstaculos[22] = new Obstaculo(400, 800, 20, 20);
+            obstaculos[22] = new Obstaculo(400, 800, 20, 40);
             obstaculos[22].Mover(1520, 0, 200f);
-            obstaculos[23] = new Obstaculo(400, 880, 20, 20);
+            obstaculos[23] = new Obstaculo(400, 880, 20, 40);
             obstaculos[23].Mover(1520, 0, 200f);
-            obstaculos[24] = new Obstaculo(400, 960, 20, 20);
+            obstaculos[24] = new Obstaculo(400, 960, 20, 40);
             obstaculos[24].Mover(1520, 0, 200f);
-            obstaculos[25] = new Obstaculo(400, 1040, 20, 20);
+            obstaculos[25] = new Obstaculo(400, 1040, 20, 40);
             obstaculos[25].Mover(1520, 0, 200f);
 
         }
 
         protected override void Update(GameTime gameTime)
         {
+            // Mientras este en la pantalla de inicio no se ejecuta el juego
+            if (enMenu)
+            {
+                pantallaInicio.Actualizar();
+
+                if (pantallaInicio.SolicitaSalir)
+                    Exit();
+
+                if (pantallaInicio.InicioSolicitado)
+                {
+                    nombre = pantallaInicio.NombreJugador;
+                    enMenu = false;
+                }
+
+                return;
+            }
+
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
             KeyboardState teclado = Keyboard.GetState();
             Vector2 posicionAnterior = posicion;
             float tiempo = (float)gameTime
                 .ElapsedGameTime.TotalSeconds;
+
+            // El puntaje baja con el tiempo hasta que termina la partida
+            if (!perdidabool && !victoria)
+            {
+                puntajeReal = Math.Max(0f, puntajeReal - PERDIDA_POR_SEGUNDO * tiempo);
+                puntaje = (int)puntajeReal;
+            }
 
             foreach (Obstaculo o in obstaculos)
                 o.Actualizar(tiempo);
@@ -228,6 +269,7 @@ namespace MiPrimerJuego
 
             if (teclado.IsKeyDown(Keys.Space) && tecladoAnterior.IsKeyUp(Keys.Space))
             {
+                vidas++;
             }
 
             if (teclado.IsKeyDown(Keys.F11) && tecladoAnterior.IsKeyUp(Keys.F11))
@@ -272,8 +314,8 @@ namespace MiPrimerJuego
 
             posicion = centro - mitad;
 
-            int anchoPj = ((personaje.Width * 3) - 20) / 10;
-            int altoPj = ((personaje.Height * 3) - 20) / 10;
+            int anchoPj = ((personaje.Width * 3)) / 10;
+            int altoPj = ((personaje.Height * 3)) / 10;
 
             Rectangle rectX = new Rectangle((int)posicion.X, (int)posicionAnterior.Y, anchoPj, altoPj);
             foreach (Pared pared in paredes)
@@ -327,6 +369,10 @@ namespace MiPrimerJuego
                 {
                     vidas--;
 
+                    // Tocar un pez resta puntos al instante
+                    puntajeReal = Math.Max(0f, puntajeReal - PENALIZACION_PEZ);
+                    puntaje = (int)puntajeReal;
+
                     historialChoques.Push(obstaculo.Area);
 
                     obstaculo.Activo = false;
@@ -336,6 +382,13 @@ namespace MiPrimerJuego
             {
                 perdidabool = true;
             }
+
+            // Cuando termina la partida se guarda el puntaje una sola vez
+            if ((victoria || perdidabool) && !puntajeGuardado)
+            {
+                GuardarPuntaje();
+            }
+
             base.Update(gameTime);
         }
 
@@ -366,6 +419,14 @@ namespace MiPrimerJuego
                 new Rectangle(0, 0, 1920, 1080),
                 Color.White
             );
+
+            // Pantalla de inicio (nombre + ranking)
+            if (enMenu)
+            {
+                pantallaInicio.Dibujar(_spriteBatch);
+                _spriteBatch.End();
+                return;
+            }
 
             foreach (Pared pared in paredes)
             {
@@ -434,6 +495,19 @@ namespace MiPrimerJuego
                 0f
             );
 
+            // Dibujar puntaje
+            _spriteBatch.DrawString(
+                fuente,
+                "Puntaje: " + puntaje,
+                new Vector2(10, 70),
+                Color.Black,
+                0f,
+                Vector2.Zero,
+                3f,
+                SpriteEffects.None,
+                0f
+            );
+
             _spriteBatch.Draw(puerta, new Rectangle(50, 900, 152, 186), Color.White);
 
 
@@ -446,11 +520,72 @@ namespace MiPrimerJuego
                 _spriteBatch.Draw(perdida, new Rectangle(0, 0, 1920, 1080), Color.White);
             }
 
+            // Al terminar se muestra el ranking y el puntaje
+            if (victoria || perdidabool)
+            {
+                bool gano = victoria && !perdidabool;
+
+                // Si gano, su fila se resalta en el ranking
+                string resaltar = null;
+                if (gano)
+                    resaltar = nombre;
+
+                pantallaInicio.DibujarRanking(_spriteBatch, 1380, 140, 480, resaltar, puntaje);
+
+                _spriteBatch.Draw(pixel, new Rectangle(0, 960, 1920, 120), Color.Black * 0.7f);
+
+                if (gano)
+                    Texto(nombre + " - Puntaje: " + puntaje, 990, 3f, Color.White);
+                else
+                    Texto("Perdiste - sin puntaje", 990, 3f, Color.White);
+            }
+
             _spriteBatch.End();
 
 
 
             base.Draw(gameTime);
+        }
+
+        // ================= nombre y ranking =================
+
+        private void GuardarPuntaje()
+        {
+            puntajeGuardado = true;
+
+            // Si perdio no suma puntaje ni entra al ranking: solo cuentan las victorias
+            if (perdidabool || !victoria)
+            {
+                puntaje = 0;
+                return;
+            }
+
+            // Gano: lo que le quedo, y el bonus por vidas solo si todavia le quedan puntos
+            puntaje = (int)puntajeReal;
+
+            if (puntaje > 0)
+                puntaje += vidas * BONUS_POR_VIDA;
+
+            ranking.Agregar(nombre, puntaje);
+            ranking.Guardar();
+        }
+
+        // Texto centrado en la pantalla virtual
+        private void Texto(string texto, float y, float escala, Color color)
+        {
+            Vector2 tam = fuente.MeasureString(texto) * escala;
+
+            _spriteBatch.DrawString(
+                fuente,
+                texto,
+                new Vector2((anchoVirtual - tam.X) / 2f, y),
+                color,
+                0f,
+                Vector2.Zero,
+                escala,
+                SpriteEffects.None,
+                0f
+            );
         }
     }
 }
