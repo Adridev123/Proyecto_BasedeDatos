@@ -38,6 +38,9 @@ create table Enemigos(
 IDEnemigo int primary key auto_increment not null,
 IDZona int not null,
 Nombre varchar(30),
+Vida int(6),
+Descripcion text,
+Danio int(3),
 foreign key (IDZona) references Zonas(IDZona)
 );
 
@@ -53,7 +56,7 @@ IDJugador int,
 foreign key(IDJugador) references Jugadores(IDJugador),
 IDDescubrimiento int,
 foreign key(IDDescubrimiento) references Descubrimientos(IDDescubrimiento),
-ProfundidadFinal int(4)
+ProfundidadFinal int(10)
 );
 
 create table Sesiones(
@@ -93,12 +96,12 @@ INSERT INTO Zonas (Nombre, ProfundidadInicial, ProfundidadFinal) VALUES
 ('Fosa de las Marianas', 501, 1500),
 ('Núcleo Volcánico', 1501, 3000);
 
-INSERT INTO Enemigos (IDZona, Nombre) VALUES
-(1, 'Medusa Eléctrica'),
-(1, 'Cangrejo Gigante'),
-(2, 'Anguila Abisal'),
-(3, 'Calamar Colosal'),
-(4, 'Leviatán de Magma');
+INSERT INTO Enemigos (IDZona, Nombre, Vida, Descripcion, Danio) VALUES
+(1, 'Medusa Eléctrica', 1, 'rapido',1),
+(1, 'Cangrejo Gigante', 2,'lento pero fuerte',1),
+(2, 'Anguila Abisal', 1,'lento',1),
+(3, 'Calamar Colosal', 2,'reflejos buenos menos posibilidad de ganar',1),
+(4, 'Leviatán de Magma', 3,'rapido con buenos reflejos ultra fuerte',2);
 
 INSERT INTO Descubrimientos (IDEnemigo) VALUES
 (1),
