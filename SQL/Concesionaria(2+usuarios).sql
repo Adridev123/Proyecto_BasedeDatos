@@ -7,7 +7,7 @@ use Consecionario;
 create table Modelos(
 IDModelo int primary key auto_increment not null,
 Color varchar(10),
-Nombre varchar(10)
+Nombre varchar(30)
 );
 
 create table Marcas(
