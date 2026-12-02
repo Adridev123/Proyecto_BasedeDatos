@@ -1,0 +1,131 @@
+/* Barra de navegación de Fera Motors: negra con letras blancas
+   Los menús desplegables funcionan solo con CSS (sin JavaScript). */
+.fm-barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #000000;
+    color: #ffffff;
+    padding: 0 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    font-family: Arial, sans-serif;
+}
+
+.fm-logo {
+    font-weight: 900;
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    color: #ff0000;
+    text-decoration: none;
+    padding: 14px 0;
+}
+
+.fm-menu {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+/* Cada item del menú */
+.fm-item {
+    position: relative;
+    padding: 18px 0;          /* da altura para que el hover no se corte al bajar al desplegable */
+    outline: none;
+}
+
+.fm-titulo {
+    cursor: pointer;
+    color: #ffffff;
+    font-size: 0.95rem;
+    user-select: none;
+}
+
+.fm-item:hover .fm-titulo,
+.fm-item:focus-within .fm-titulo {
+    text-decoration: underline;
+}
+
+.fm-flecha {
+    font-size: 0.7rem;
+}
+
+/* Lista desplegable: oculta por defecto */
+.fm-desplegable {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 100%;
+    min-width: 200px;
+    background-color: #000000;
+    border: 1px solid #333333;
+    border-radius: 6px;
+    overflow: hidden;
+    z-index: 1100;
+}
+
+.fm-desplegable-derecha {
+    left: auto;
+    right: 0;
+}
+
+/* Se abre al pasar el mouse, al tocar (celular) o al navegar con teclado */
+.fm-item:hover .fm-desplegable,
+.fm-item:focus-within .fm-desplegable {
+    display: block;
+}
+
+/* Solo un menú abierto a la vez: si el mouse está sobre otro, se cierra el que quedó con foco */
+.fm-barra:hover .fm-item:focus-within:not(:hover) .fm-desplegable {
+    display: none;
+}
+
+.fm-desplegable a {
+    display: block;
+    padding: 10px 16px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.fm-desplegable a:hover {
+    background-color: #222222;
+    text-decoration: underline;
+}
+
+.fm-desplegable a.fm-salir {
+    border-top: 1px solid #333333;
+}
+
+/* Usuario */
+.fm-usuario-zona {
+    display: flex;
+    align-items: center;
+}
+
+.fm-icono {
+    display: inline-flex;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.fm-icono:hover {
+    color: #cccccc;
+}
+
+/* Saludo con el nombre del usuario (arriba del menú de cuenta) */
+.fm-saludo {
+    display: block;
+    padding: 10px 16px;
+    font-size: 0.8rem;
+    color: #aaaaaa;
+    border-bottom: 1px solid #333333;
+}
+
+/* En pantallas chicas se oculta el menú central */
+@media (max-width: 900px) {
+    .fm-menu {
+        display: none;
+    }
+}
