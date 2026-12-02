@@ -44,7 +44,7 @@ if (isset($_SESSION["usuario_id"])) {
     </form>
     <!--FORM DE LOGIN-->
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+   
     <!--Piedepagina-->
     <?php include 'PieDePagina.php'; ?>
     <!--Piedepagina-->
