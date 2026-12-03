@@ -1,5 +1,5 @@
 <?php
-// Teléfono (sección del menú de Fera Motors)
+
 include 'php/sucursales.php';
 ?>
 <!DOCTYPE html>
