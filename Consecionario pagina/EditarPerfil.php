@@ -12,9 +12,9 @@ include "php/logicaMiCuenta.php";
     <title>Editar perfil</title>
 </head>
 <body>
-    <!--NAVBAR-->
+    
     <?php include 'navbar.php'; ?>
-    <!--NAVBAR-->
+  
 
     <div class="divtitle">
         <h1 id="title">Editar perfil</h1>
@@ -55,9 +55,8 @@ include "php/logicaMiCuenta.php";
 
     </form>
 
-   
-    <!--Piedepagina-->
+  
     <?php include 'PieDePagina.php'; ?>
-    <!--Piedepagina-->
+ 
 </body>
 </html>
