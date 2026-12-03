@@ -1,4 +1,4 @@
-/* --- ESTILOS GENERALES Y RESET --- */
+
 * {
     margin: 0;
     padding: 0;
@@ -12,14 +12,14 @@ body {
     line-height: 1.6;
 }
 
-/* --- CONTENEDOR PRINCIPAL --- */
+
 .container {
     max-width: 1100px;
     margin: 40px auto;
     padding: 0 20px;
 }
 
-/* --- SECCIÓN DE CONTENIDO EDITORIAL (GRID ALTERNADO) --- */
+
 .editorial-section {
     display: flex;
     flex-direction: column;
@@ -34,13 +34,13 @@ body {
     align-items: center;
 }
 
-/* Inversión de columnas para el efecto zigzag de la imagen */
+
 .row.reverse {
     direction: rtl;
 }
 
 .row.reverse .text-block {
-    direction: ltr; /* Restaurar dirección de lectura de izquierda a derecha */
+    direction: ltr; 
 }
 
 .text-block h2 {
@@ -58,12 +58,12 @@ body {
 .img-block img {
     width: 100%;
     height: auto;
-    border-radius: 24px; /* Bordes redondeados como en el mockup */
+    border-radius: 24px; 
     object-fit: cover;
     box-shadow: 0 4px 15px rgba(0,0,0,0.05);
 }
 
-/* --- SECCIÓN DE MODELOS / PRODUCTOS --- */
+
 .models-section {
     background-image: linear-gradient(to bottom, #f3f4f6, #d1d5db);
     padding: 60px 20px;
@@ -120,7 +120,7 @@ body {
     color: #111827;
 }
 
-/* --- RESPONSIVIDAD PARA MÓVILES --- */
+
 @media (max-width: 768px) {
     .row, .row.reverse {
         grid-template-columns: 1fr;
