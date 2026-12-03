@@ -2,7 +2,6 @@
 session_start();
 include __DIR__ . "/conexion.php";
 
-// Muestra un error con el estilo de la web
 function mostrarError($mensaje) {
     echo "<link rel='stylesheet' href='../css/formularios.css'>";
     echo "<div class='containerpadre'><div class='mensaje-error'>" . $mensaje
@@ -34,12 +33,12 @@ if (!filter_var($correo, FILTER_VALIDATE_EMAIL)) {
     mostrarError("Ingresá un correo electrónico válido.");
 }
 
-// Si escribió contraseña nueva, tienen que coincidir
+
 if ($password !== "" && $password !== $confirmar) {
     mostrarError("Las contraseñas no coinciden.");
 }
 
-// ¿El correo lo usa otra persona?
+
 $stmt = mysqli_prepare($conexion,
     "SELECT IDUsuario FROM Usuarios WHERE correo = ? AND IDUsuario <> ?");
 mysqli_stmt_bind_param($stmt, "si", $correo, $idActual);
