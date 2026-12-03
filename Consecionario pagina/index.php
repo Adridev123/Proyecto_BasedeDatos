@@ -1,5 +1,5 @@
 <?php
-// Página principal: igual al index original, con la barra que depende de la sesión
+
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -11,16 +11,16 @@
 </head>
 <body>
 
-    <!-- Encabezado de la página (sale de navbar.php) -->
+    <
     <?php include 'navbar.php'; ?>
 
-    <!-- Contenido Principal -->
+    
     <main class="container">
 
-        <!-- Sección Editorial (Bloques de información con fotos) -->
+        
         <section class="editorial-section">
 
-            <!-- Bloque 1 -->
+            
             <article class="row">
                 <div class="text-block">
                     <h2>Tenés una Fera, sos parte.</h2>
@@ -42,7 +42,7 @@
                 </div>
             </article>
 
-            <!-- Bloque 3 -->
+           
             <article class="row">
                 <div class="text-block">
                     <h2>Servicios Conectados</h2>
@@ -55,18 +55,18 @@
 
         </section>
 
-        <!-- Sección de Modelos (Tarjetas de autos en la parte inferior) -->
+        
         <section class="models-section">
             <div class="models-grid">
 
-                <!-- Tarjeta Corolla -->
+                
                 <div class="model-card">
                     <h3>Corolla</h3>
                     <img src="imagenes/AutoBlanco 4.png" alt="Toyota Corolla">
                     <a href="corolla.html" class="btn-view">Ver modelo</a>
                 </div>
 
-                <!-- Tarjeta Yaris -->
+                
                 <div class="model-card">
                     <h3>Yaris Hatchback</h3>
                     <img src="imagenes/AutoRojo 4.png" alt="Toyota Yaris">
