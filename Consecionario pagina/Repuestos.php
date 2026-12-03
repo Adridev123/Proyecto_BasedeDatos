@@ -1,6 +1,5 @@
 <?php
-// Repuestos (sección del menú de Fera Motors)
-// Campos de la tabla Piezas del DER: Nombre, Marca, Modelo, Stock, Precio
+
 $piezas = [
     ["nombre" => "Filtro de aceite",                "marca" => "Toyota", "modelo" => "Corolla", "stock" => 42, "precio" => 18500],
     ["nombre" => "Filtro de aire",                  "marca" => "Toyota", "modelo" => "Corolla", "stock" => 30, "precio" => 27000],
