@@ -52,7 +52,7 @@ if (isset($_SESSION["usuario_id"])) {
         </div>
 
     </form>
-    <!--FORM DE REGISTRO-->
+ 
 
    
     <!--Piedepagina-->
