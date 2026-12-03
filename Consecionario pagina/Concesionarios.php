@@ -1,5 +1,5 @@
 <?php
-// Concesionarios (sección del menú de Fera Motors)
+
 include 'php/sucursales.php';
 ?>
 <!DOCTYPE html>
@@ -11,9 +11,9 @@ include 'php/sucursales.php';
     <link rel="stylesheet" href="css/paginas.css">
 </head>
 <body>
-    <!--NAVBAR-->
+ 
     <?php include 'navbar.php'; ?>
-    <!--NAVBAR-->
+  
 
     <div class="pagina-titulo">
         <h1>CONCESIONARIOS</h1>
@@ -38,8 +38,8 @@ include 'php/sucursales.php';
         <a class="btn-volver" href="index.php">Volver al inicio</a>
     </div>
 
-    <!--Piedepagina-->
+
     <?php include 'PieDePagina.php'; ?>
-    <!--Piedepagina-->
+   
 </body>
 </html>
