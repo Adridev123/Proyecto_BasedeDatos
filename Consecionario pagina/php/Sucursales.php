@@ -1,7 +1,5 @@
 <?php
-// Datos de los concesionarios de Fera Motors.
-// Coinciden con el DER: Consecionarios (Nombre) + Provincias (Nombre) + Contactos (Telefono, Gmail).
-// Si más adelante se conectan a MySQL, solo hay que cambiar este archivo.
+
 
 $sucursales = [
     [
