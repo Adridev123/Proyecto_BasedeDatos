@@ -1,5 +1,4 @@
-/* Barra de navegación de Fera Motors: negra con letras blancas
-   Los menús desplegables funcionan solo con CSS (sin JavaScript). */
+
 .fm-barra {
     display: flex;
     align-items: center;
@@ -28,10 +27,10 @@
     gap: 28px;
 }
 
-/* Cada item del menú */
+
 .fm-item {
     position: relative;
-    padding: 18px 0;          /* da altura para que el hover no se corte al bajar al desplegable */
+    padding: 18px 0;        
     outline: none;
 }
 
@@ -51,7 +50,7 @@
     font-size: 0.7rem;
 }
 
-/* Lista desplegable: oculta por defecto */
+
 .fm-desplegable {
     display: none;
     position: absolute;
@@ -70,13 +69,12 @@
     right: 0;
 }
 
-/* Se abre al pasar el mouse, al tocar (celular) o al navegar con teclado */
+
 .fm-item:hover .fm-desplegable,
 .fm-item:focus-within .fm-desplegable {
     display: block;
 }
 
-/* Solo un menú abierto a la vez: si el mouse está sobre otro, se cierra el que quedó con foco */
 .fm-barra:hover .fm-item:focus-within:not(:hover) .fm-desplegable {
     display: none;
 }
@@ -98,7 +96,7 @@
     border-top: 1px solid #333333;
 }
 
-/* Usuario */
+
 .fm-usuario-zona {
     display: flex;
     align-items: center;
@@ -114,7 +112,6 @@
     color: #cccccc;
 }
 
-/* Saludo con el nombre del usuario (arriba del menú de cuenta) */
 .fm-saludo {
     display: block;
     padding: 10px 16px;
@@ -123,7 +120,7 @@
     border-bottom: 1px solid #333333;
 }
 
-/* En pantallas chicas se oculta el menú central */
+
 @media (max-width: 900px) {
     .fm-menu {
         display: none;
