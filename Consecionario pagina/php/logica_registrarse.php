@@ -1,9 +1,9 @@
 <?php
-// Registra un usuario nuevo y lo deja logueado
+
 session_start();
 include __DIR__ . "/conexion.php";
 
-// Muestra un error con el estilo de la web
+
 function mostrarError($mensaje) {
     echo "<link rel='stylesheet' href='../css/formularios.css'>";
     echo "<div class='containerpadre'><div class='mensaje-error'>" . $mensaje
@@ -37,7 +37,6 @@ if ($password !== $confirmar) {
     mostrarError("Las contraseñas no coinciden.");
 }
 
-// ¿El correo ya existe?
 $stmt = mysqli_prepare($conexion, "SELECT IDUsuario FROM Usuarios WHERE correo = ?");
 mysqli_stmt_bind_param($stmt, "s", $correo);
 mysqli_stmt_execute($stmt);
