@@ -19,7 +19,7 @@ if (isset($_SESSION["usuario_id"])) {
     <?php include 'navbar.php'; ?>
     <!--NAVBAR-->
 
-    <!--FORM DE REGISTRO-->
+ 
     <div class="divtitle">
         <h1 id="title">Registrarse</h1>
         <h2 id="subtitle">Completá tus datos para crear tu cuenta. ¿Ya tenés cuenta? <a href="IniciarSesion.php">Inicia sesión</a>.</h2>
@@ -52,8 +52,7 @@ if (isset($_SESSION["usuario_id"])) {
         </div>
 
     </form>
-    <!--FORM DE REGISTRO-->
-
+   
    
     <!--Piedepagina-->
     <?php include 'PieDePagina.php'; ?>
