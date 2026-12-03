@@ -1,5 +1,5 @@
 <?php
-// Prueba de manejo (sección del menú de Fera Motors)
+
 ?>
 <!DOCTYPE html>
 <html lang="es">
