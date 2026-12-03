@@ -1,6 +1,5 @@
 <?php
-// Barra de navegación de Fera Motors (negra, sin buscador)
-// Sin JavaScript: los menús se abren con CSS (hover / focus-within)
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -8,28 +7,28 @@ if (session_status() === PHP_SESSION_NONE) {
 $logueado = isset($_SESSION["usuario_id"]);
 
 $menus = [
-    // Coches / Marcas / Modelos
+
     "Modelos" => [
         "Corolla"         => "corolla.html",
         "Yaris Hatchback" => "yaris.html",
     ],
-    // FormasDePago / Permutaciones / Seguros (relacionadas con Compras)
+
     "Compra" => [
         "Formas de pago"    => "FormasDePago.php",
         "Permutá tu usado"  => "Permutas.php",
         "Seguros"           => "Seguros.php",
     ],
-    // NUEVA: PruebasDeManejo / Consecionarios + Provincias
+   
     "Probá" => [
         "Prueba de manejo" => "PruebaDeManejo.php",
         "Concesionarios"   => "Concesionarios.php",
     ],
-    // Piezas / Envios
+   
     "Mi Fera" => [
         "Repuestos"            => "Repuestos.php",
         "Seguimiento de envío" => "SeguimientoEnvio.php",
     ],
-    // Contactos (Telefono, Gmail)
+   
     "Contactanos" => [
         "Teléfono" => "Telefono.php",
         "Correo"   => "Correo.php",
@@ -59,7 +58,7 @@ $iconoUsuario = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" str
     </nav>
 
     <div class="fm-usuario-zona">
-        <!-- Ícono de usuario con menú (cambia según haya sesión o no) -->
+       
         <div class="fm-item fm-usuario" tabindex="0" aria-label="Cuenta">
             <span class="fm-icono"><?php echo $iconoUsuario; ?></span>
             <div class="fm-desplegable fm-desplegable-derecha">
