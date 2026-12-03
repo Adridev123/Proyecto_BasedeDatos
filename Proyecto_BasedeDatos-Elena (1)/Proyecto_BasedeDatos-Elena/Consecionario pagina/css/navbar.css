@@ -1,0 +1,128 @@
+
+.fm-barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #000000;
+    color: #ffffff;
+    padding: 0 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    font-family: Arial, sans-serif;
+}
+
+.fm-logo {
+    font-weight: 900;
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    color: #ff0000;
+    text-decoration: none;
+    padding: 14px 0;
+}
+
+.fm-menu {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+
+.fm-item {
+    position: relative;
+    padding: 18px 0;        
+    outline: none;
+}
+
+.fm-titulo {
+    cursor: pointer;
+    color: #ffffff;
+    font-size: 0.95rem;
+    user-select: none;
+}
+
+.fm-item:hover .fm-titulo,
+.fm-item:focus-within .fm-titulo {
+    text-decoration: underline;
+}
+
+.fm-flecha {
+    font-size: 0.7rem;
+}
+
+
+.fm-desplegable {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 100%;
+    min-width: 200px;
+    background-color: #000000;
+    border: 1px solid #333333;
+    border-radius: 6px;
+    overflow: hidden;
+    z-index: 1100;
+}
+
+.fm-desplegable-derecha {
+    left: auto;
+    right: 0;
+}
+
+
+.fm-item:hover .fm-desplegable,
+.fm-item:focus-within .fm-desplegable {
+    display: block;
+}
+
+.fm-barra:hover .fm-item:focus-within:not(:hover) .fm-desplegable {
+    display: none;
+}
+
+.fm-desplegable a {
+    display: block;
+    padding: 10px 16px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.fm-desplegable a:hover {
+    background-color: #222222;
+    text-decoration: underline;
+}
+
+.fm-desplegable a.fm-salir {
+    border-top: 1px solid #333333;
+}
+
+
+.fm-usuario-zona {
+    display: flex;
+    align-items: center;
+}
+
+.fm-icono {
+    display: inline-flex;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.fm-icono:hover {
+    color: #cccccc;
+}
+
+.fm-saludo {
+    display: block;
+    padding: 10px 16px;
+    font-size: 0.8rem;
+    color: #aaaaaa;
+    border-bottom: 1px solid #333333;
+}
+
+
+@media (max-width: 900px) {
+    .fm-menu {
+        display: none;
+    }
+}
