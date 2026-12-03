@@ -1,4 +1,4 @@
-/* Estilo compartido de las páginas del menú (Formas de pago, Seguros, etc.) */
+
 body {
     font-family: Arial, sans-serif;
     background-color: #eeeeee;
@@ -78,7 +78,6 @@ body {
     background-color: #c8102e;
 }
 
-/* Tarjetas de sucursales (Concesionarios, Teléfono, Correo) */
 .sucursal {
     border: 1px solid #dddddd;
     border-radius: 8px;
@@ -105,7 +104,7 @@ body {
     color: #c8102e;
 }
 
-/* Tabla de repuestos */
+
 .tabla-scroll {
     overflow-x: auto;
 }
